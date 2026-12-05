@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas PAI – Rukun Iman dan Rukun Islam</title>
+<style>
+:root{--bg:#f4f8f5;--card:#fff;--ink:#1c2b24;--mut:#5a6b62;--pri:#15803d;--pri2:#e3f3e8;--ok:#15803d;--bad:#c23a3a;--line:#d6e2da;--gold:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--card:#18221b;--ink:#e6f0e9;--mut:#9bb0a2;--pri:#4ade80;--pri2:#203a2a;--ok:#4ade80;--bad:#ff8a8a;--line:#2a3b30;--gold:#f6c453}}
+:root[data-theme="dark"]{--bg:#101712;--card:#18221b;--ink:#e6f0e9;--mut:#9bb0a2;--pri:#4ade80;--pri2:#203a2a;--ok:#4ade80;--bad:#ff8a8a;--line:#2a3b30;--gold:#f6c453}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:6px 0 2px}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:1rem;margin:14px 0 4px;color:var(--pri)}
+.sub{color:var(--mut);margin:0 0 10px;font-size:.92rem}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+nav button.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+nav button.done::after{content:" ✓";color:var(--ok)}
+nav button.on.done::after{color:var(--bg)}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:8px}
+section.on{display:block}
+input[type=text],input[type=number],textarea,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0 10px}
+label{font-size:.9rem;color:var(--mut)}
+.btn{background:var(--pri);color:var(--bg);border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700;margin-top:6px}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.tabs{display:flex;gap:6px;margin:6px 0}
+.tabs button{flex:1}
+.comp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.comp b{color:var(--pri)}
+.ar{font-size:1.5rem;direction:rtl;text-align:right;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic",serif;line-height:2;margin:6px 0;color:var(--gold)}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:600}
+.q label{display:block;color:var(--ink);padding:6px 8px;border-radius:8px;cursor:pointer;font-size:1rem}
+.q label:hover{background:var(--pri2)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:9px;background:var(--pri2)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.m{margin:8px 0}
+.res{display:flex;align-items:center;gap:10px;margin:8px 0}.res span{width:130px;font-size:.9rem}.res .bar{flex:1;margin:0;height:14px}
+.note{font-size:.85rem;color:var(--mut);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Kelas PAI: Rukun Iman dan Rukun Islam</h1>
+<p class="sub">Pendidikan Agama Islam · media interaktif untuk kegiatan di kelas · evaluasi otomatis</p>
+<div class="bar"><i id="prog"></i></div>
+<nav id="nav"></nav>
+
+<section id="s0">
+<h2>1. Presensi</h2>
+<label>Nama peserta didik</label><input type="text" id="nama" placeholder="Nama lengkap">
+<label>Kelas dan nomor absen</label><input type="text" id="kelas" placeholder="Contoh: VII-A / 12">
+<button class="btn" onclick="presensi()">Hadir</button>
+<div id="pmsg"></div>
+<p class="note"><b>Tujuan pembelajaran:</b> (1) menyebutkan 6 rukun iman, (2) menyebutkan 5 rukun Islam, (3) mengaitkan perilaku sehari-hari dengan rukun yang sesuai.</p>
+</section>
+
+<section id="s1">
+<h2>2. Materi</h2>
+<div class="tabs"><button class="btn" id="t0" onclick="tab(0)">6 Rukun Iman</button><button class="btn ghost" id="t1" onclick="tab(1)">5 Rukun Islam</button></div>
+<div id="mat"></div>
+<button class="btn" onclick="done(1);go(2)">Saya sudah mempelajari materi</button>
+</section>
+
+<section id="s2">
+<h2>3. Evaluasi Awal</h2>
+<p class="sub">Tidak perlu khawatir, ini untuk mengetahui pengetahuan awalmu.</p>
+<div id="qa"></div>
+<button class="btn" onclick="grade('a')">Kirim jawaban</button>
+<div id="ra"></div>
+</section>
+
+<section id="s3">
+<h2>4. Refleksi</h2>
+<p><b>Penguatan:</b> Iman diwujudkan dalam keyakinan, ucapan, dan perbuatan. Rukun iman menjadi dasar keyakinan, sedangkan rukun Islam menjadi pokok pengamalan.</p>
+<label>Rukun yang paling saya pahami dan alasannya</label><textarea id="r1" rows="2"></textarea>
+<label>Bagian yang masih sulit bagi saya</label><textarea id="r2" rows="2"></textarea>
+<label>Satu kebiasaan baik yang akan saya lakukan minggu ini</label><textarea id="r3" rows="2"></textarea>
+<button class="btn" onclick="refleksi()">Simpan refleksi</button>
+<div id="rmsg"></div>
+</section>
+
+<section id="s4">
+<h2>5. Praktik: Cocokkan Perilaku dengan Rukunnya</h2>
+<p class="sub">Pilih rukun yang paling sesuai untuk setiap pernyataan.</p>
+<div id="pr"></div>
+<button class="btn" onclick="praktik()">Periksa</button>
+<div id="prm"></div>
+</section>
+
+<section id="s5">
+<h2>6. Evaluasi Akhir</h2>
+<div id="qb"></div>
+<button class="btn" onclick="grade('b')">Kirim jawaban</button>
+<div id="rb"></div>
+</section>
+
+<section id="s6">
+<h2>7. Hasil Ketercapaian</h2>
+<label>Batas ketercapaian (KKTP)</label><input type="number" id="kktp" value="75" min="0" max="100" oninput="hasil()">
+<div id="hasil"></div>
+<button class="btn" onclick="simpan()">Simpan ke rekap kelas dan peserta berikutnya</button>
+<h3>Rekap seluruh siswa</h3><p class="sub" id="stinfo"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ghost" onclick="csv()">Unduh CSV</button><button class="btn ghost" id="delb" style="display:none" onclick="hapus()">Hapus semua rekap</button></div>
+<div class="tw" id="rekap"></div>
+<p class="note"><b>Catatan:</b> rekap disimpan di basis data halaman ini sehingga tetap ada setelah halaman ditutup dan dapat dilihat guru kapan saja. Siswa perlu akses Kontributor agar bisa menyimpan. Jika penyimpanan online tidak tersedia, data disimpan di browser perangkat ini dan dapat diunduh sebagai CSV.</p>
+</section>
+</div>
+
+<script>
+var S,ROSTER=[],LOCAL=[],DB=null;
+function fresh(){S={hadir:null,a:null,b:null,ref:null,pr:null,ind:null,done:{}}}fresh();
+var NAMES=["Presensi","Materi","Evaluasi Awal","Refleksi","Praktik","Evaluasi Akhir","Hasil"];
+var RUK=["Iman kepada Allah","Iman kepada malaikat","Iman kepada kitab Allah","Iman kepada rasul","Iman kepada hari akhir","Iman kepada qada dan qadar","Syahadat","Salat","Zakat","Puasa Ramadan","Haji"];
+var MAT=[[["Iman kepada Allah","Meyakini Allah Maha Esa, tidak ada sekutu bagi-Nya."],["Iman kepada malaikat","Meyakini malaikat makhluk Allah yang taat, misalnya Jibril pembawa wahyu."],["Iman kepada kitab Allah","Meyakini Taurat, Zabur, Injil, dan Al-Qur’an sebagai kitab Allah; Al-Qur’an menjadi pedoman umat Islam."],["Iman kepada rasul","Meyakini para rasul sebagai utusan Allah dan meneladani akhlak mereka."],["Iman kepada hari akhir","Meyakini adanya kiamat dan kehidupan akhirat, sehingga terdorong berbuat baik."],["Iman kepada qada dan qadar","Meyakini ketentuan Allah, disertai ikhtiar, sabar, dan tawakal."]],
+[["Syahadat","Bersaksi bahwa tidak ada tuhan selain Allah dan Nabi Muhammad saw utusan Allah.","أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ"],["Salat","Mendirikan salat lima waktu sehari semalam."],["Zakat","Menunaikan zakat kepada yang berhak menerimanya."],["Puasa Ramadan","Berpuasa di bulan Ramadan, menahan diri dari makan, minum, dan hal yang membatalkan sejak fajar hingga magrib."],["Haji","Berhaji ke Baitullah bagi yang mampu."]]];
+var QA=[["Berapa jumlah rukun iman?",["4","5","6","7"],2,"iman"],["Rukun Islam yang pertama adalah…",["Salat","Syahadat","Zakat","Puasa"],1,"islam"],["Zakat adalah rukun Islam yang ke…",["2","3","4","5"],1,"islam"],["Beriman kepada malaikat termasuk…",["Rukun iman","Rukun Islam","Syarat wudu","Sunah salat"],0,"iman"]];
+var QB=[["Meyakini adanya kiamat dan kehidupan akhirat termasuk iman kepada…",["Kitab Allah","Hari akhir","Rasul","Malaikat"],1,"iman"],["Puasa Ramadan adalah rukun Islam yang ke…",["2","3","4","5"],2,"islam"],["Haji diwajibkan bagi orang yang…",["Berusia tua","Mampu","Tinggal di Makkah","Sudah berzakat"],1,"islam"],["Kitab Injil diturunkan kepada…",["Nabi Musa as","Nabi Daud as","Nabi Isa as","Nabi Muhammad saw"],2,"iman"],["Meyakini bahwa segala sesuatu atas ketentuan Allah disertai ikhtiar disebut iman kepada…",["Qada dan qadar","Malaikat","Kitab","Rasul"],0,"iman"],["Salat lima waktu adalah rukun Islam yang ke…",["1","2","3","4"],1,"islam"]];
+var PR=[["Meyakini Allah satu dan tidak ada sekutu bagi-Nya",0],["Meyakini Jibril sebagai pembawa wahyu",1],["Membaca dan mengamalkan Al-Qur’an sebagai pedoman",2],["Meneladani akhlak Nabi Muhammad saw",3],["Berbuat baik karena yakin amal akan diperhitungkan",4],["Bersabar dan berusaha karena yakin ketentuan Allah adalah yang terbaik",5],["Mengucapkan dua kalimat syahadat",6],["Mendirikan salat lima waktu",7],["Memberikan harta tertentu kepada yang berhak",8],["Menahan makan dan minum dari fajar hingga magrib",9],["Pergi ke Baitullah bagi yang mampu",10]];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(n){for(var i=0;i<7;i++)$("s"+i).className=i==n?"on":"";draw(n);if(n==6)hasil();scrollTo(0,0)}
+function done(n){S.done[n]=1;draw()}
+function draw(cur){if(cur!==undefined)draw.c=cur;var c=draw.c||0,h="";for(var i=0;i<7;i++)h+='<button class="'+(c==i?"on ":"")+(S.done[i]?"done":"")+'" onclick="go('+i+')">'+(i+1)+". "+NAMES[i]+"</button>";$("nav").innerHTML=h;$("prog").style.width=Math.round(Object.keys(S.done).length/7*100)+"%"}
+function presensi(){var n=$("nama").value.trim();if(!n){$("pmsg").innerHTML='<div class="msg bad">Isi nama terlebih dahulu.</div>';return}S.hadir={n:n,k:$("kelas").value.trim()};$("pmsg").innerHTML='<div class="msg ok">Hadir tercatat: '+esc(n)+(S.hadir.k?" ("+esc(S.hadir.k)+")":"")+". Selamat belajar!</div>";done(0)}
+function tab(i){$("t0").className="btn"+(i?" ghost":"");$("t1").className="btn"+(i?"":" ghost");$("mat").innerHTML=MAT[i].map(function(m,j){return'<div class="comp"><b>'+(j+1)+". "+m[0]+"</b><br>"+m[1]+(m[2]?'<div class="ar">'+m[2]+"</div>":"")+"</div>"}).join("")}
+function quiz(id,qs,k){var h="";qs.forEach(function(q,i){h+='<div class="q"><p>'+(i+1)+". "+q[0]+"</p>";q[1].forEach(function(o,j){h+='<label><input type="radio" name="'+k+i+'" value="'+j+'"> '+o+"</label>"});h+="</div>"});$(id).innerHTML=h}
+function grade(k){var qs=k=="a"?QA:QB,s=0,miss=0,fb="",ind={iman:[0,0],islam:[0,0]};
+qs.forEach(function(q,i){var r=document.querySelector('input[name="'+k+i+'"]:checked');if(!r){miss++;return}ind[q[3]][1]++;if(+r.value==q[2]){s++;ind[q[3]][0]++}else fb+="<li>No. "+(i+1)+": jawaban benar &rarr; "+q[1][q[2]]+"</li>"});
+if(miss){$("r"+k).innerHTML='<div class="msg bad">Masih ada '+miss+" soal belum dijawab.</div>";return}
+var sc=Math.round(s/qs.length*100);S[k]=sc;if(k=="b")S.ind=ind;
+$("r"+k).innerHTML='<div class="msg">Skor: <b>'+sc+"</b> ("+s+"/"+qs.length+" benar)"+(fb?"<ul>"+fb+"</ul>":' <span class="ok">Masyaallah, semua benar!</span>')+"</div>";done(k=="a"?2:5)}
+function refleksi(){var r=[$("r1").value,$("r2").value,$("r3").value];if(!r[0].trim()||!r[1].trim()){$("rmsg").innerHTML='<div class="msg bad">Lengkapi dua kolom pertama.</div>';return}S.ref=r;$("rmsg").innerHTML='<div class="msg ok">Refleksi tersimpan.</div>';done(3)}
+function prakDraw(){$("pr").innerHTML=PR.map(function(p,i){return'<div class="m"><span>'+(i+1)+". "+p[0]+'</span><select id="pm'+i+'"><option value="">— pilih rukun —</option>'+RUK.map(function(n,j){return'<option value="'+j+'">'+n+"</option>"}).join("")+"</select></div>"}).join("")}
+function praktik(){var s=0,fb="";for(var i=0;i<PR.length;i++){var v=$("pm"+i).value;if(v===""){$("prm").innerHTML='<div class="msg bad">Lengkapi semua pilihan.</div>';return}if(+v==PR[i][1])s++;else fb+="<li>No. "+(i+1)+" seharusnya: "+RUK[PR[i][1]]+"</li>"}
+S.pr=Math.round(s/PR.length*100);$("prm").innerHTML='<div class="msg">Skor praktik: <b>'+S.pr+"</b> ("+s+"/"+PR.length+")"+(fb?"<ul>"+fb+"</ul>":' <span class="ok">Semua cocok!</span>')+"</div>";done(4)}
+function bar(l,v){return'<div class="res"><span>'+l+'</span><div class="bar"><i style="width:'+(v||0)+'%"></i></div><b>'+(v==null?"–":v)+"</b></div>"}
+function pct(a){return a[1]?Math.round(a[0]/a[1]*100):null}
+function hasil(){var t=+$("kktp").value||0,h='<p><b>'+(S.hadir?esc(S.hadir.n):"Belum presensi")+"</b></p>";
+h+=bar("Evaluasi awal",S.a)+bar("Praktik",S.pr)+bar("Evaluasi akhir",S.b);
+if(S.b==null){h+='<div class="msg">Selesaikan evaluasi akhir untuk melihat ketercapaian.</div>'}
+else{var ok=S.b>=t,g=S.a==null?null:S.b-S.a;
+h+="<h3>Ketercapaian per indikator</h3>"+bar("Rukun iman",pct(S.ind.iman))+bar("Rukun Islam",pct(S.ind.islam));
+h+='<div class="msg">Status: <span class="'+(ok?"ok":"bad")+'">'+(ok?"Tercapai":"Belum tercapai")+"</span> (nilai "+S.b+", batas "+t+")."+(g==null?"":"<br>Peningkatan: <b>"+(g>=0?"+":"")+g+"</b> poin.")+"<br>Tindak lanjut: "+(ok?"pengayaan, misalnya mencari contoh penerapan rukun dalam kehidupan sekitar.":"ulangi materi pada indikator yang masih rendah, lalu praktik kembali.")+"</div>";
+if(S.ref)h+="<p><b>Kebiasaan baik yang direncanakan:</b> "+esc(S.ref[2]||"-")+"</p>";done(6)}
+$("hasil").innerHTML=h}
+function simpan(){if(!S.hadir||S.b==null){alert("Lengkapi presensi dan evaluasi akhir terlebih dahulu.");return}
+saveRow({n:S.hadir.n,k:S.hadir.k,a:S.a,p:S.pr,b:S.b,t:+$("kktp").value||0,iman:pct(S.ind.iman),islam:pct(S.ind.islam),ts:Date.now()});fresh();["nama","kelas","r1","r2","r3"].forEach(function(i){$(i).value=""});["pmsg","ra","rb","rmsg","prm"].forEach(function(i){$(i).innerHTML=""});quiz("qa",QA,"a");quiz("qb",QB,"b");prakDraw();go(0)}
+function rekap(){var ALL=allRows();if(!ALL.length){$("rekap").innerHTML='<p class="sub">Belum ada peserta.</p>';return}
+var sum=0,tc=0,h="<table><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Awal</th><th>Praktik</th><th>Akhir</th><th>Status</th></tr>";
+ALL.forEach(function(r,i){var ok=r.b>=r.t;sum+=r.b;if(ok)tc++;h+="<tr><td>"+(i+1)+"</td><td>"+esc(r.n)+"</td><td>"+esc(r.k)+"</td><td>"+(r.a==null?"–":r.a)+"</td><td>"+(r.p==null?"–":r.p)+"</td><td>"+r.b+'</td><td class="'+(ok?"ok":"bad")+'">'+(ok?"Tercapai":"Belum")+"</td></tr>"});
+$("rekap").innerHTML=h+"</table><p>Rata-rata nilai akhir: <b>"+Math.round(sum/ALL.length)+"</b> · Tercapai: <b>"+tc+"/"+ALL.length+"</b></p>"}
+function norm(d){return{n:String(d.n||""),k:String(d.k||""),a:d.a==null?null:+d.a,p:d.p==null?null:+d.p,b:+d.b||0,t:+d.t||0,iman:d.iman==null?null:+d.iman,islam:d.islam==null?null:+d.islam,ts:+d.ts||0}}
+function lsGet(){try{return JSON.parse(localStorage.getItem("pai_rekap")||"[]").map(norm)}catch(e){return[]}}
+function lsSet(){try{localStorage.setItem("pai_rekap",JSON.stringify(LOCAL))}catch(e){}}
+function info(m){$("stinfo").textContent=m}
+function allRows(){return ROSTER.concat(LOCAL).sort(function(a,b){return a.ts-b.ts})}
+function saveRow(r){var loc=function(m){LOCAL.push(r);lsSet();rekap();info(m)};
+if(DB){DB.collection("rekap").add(r).then(function(){info("Tersimpan di basis data.")}).catch(function(){loc("Gagal menyimpan online (mungkin akses hanya lihat). Data disimpan di perangkat ini; gunakan Unduh CSV.")})}
+else loc("Tersimpan di perangkat ini.")}
+function cq(v){v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+function csv(){var A=allRows();if(!A.length){info("Belum ada data untuk diunduh.");return}
+var t="No,Nama,Kelas,Awal,Praktik,Akhir,Rukun Iman,Rukun Islam,KKTP,Status\n";
+A.forEach(function(r,i){t+=[i+1,cq(r.n),cq(r.k),cq(r.a),cq(r.p),r.b,cq(r.iman),cq(r.islam),r.t,r.b>=r.t?"Tercapai":"Belum"].join(",")+"\n"});
+if(!(window.claude&&claude.use)){dl(t);return}
+claude.use("downloads").then(function(d){if(!d){dl(t);return}return d.save({filename:"rekap-pai.csv",data:"\ufeff"+t})}).catch(function(){})}
+function dl(t){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="rekap-pai.csv";document.body.appendChild(a);a.click();a.remove()}catch(e){info("Unduhan tidak tersedia.")}}
+function hapus(){var b=$("delb");if(b.dataset.s!="1"){b.dataset.s="1";b.textContent="Klik lagi untuk konfirmasi";setTimeout(function(){b.dataset.s="";b.textContent="Hapus semua rekap"},4000);return}
+b.dataset.s="";b.textContent="Hapus semua rekap";if(DB)ROSTER.forEach(function(r){if(r.id)DB.doc("rekap/"+r.id).delete().catch(function(){})});LOCAL=[];lsSet();if(!DB){ROSTER=[]}rekap();info("Rekap dihapus.")}
+function initStore(){if(!(window.claude&&claude.use)){info("Tersimpan di perangkat ini.");rekap();return}
+info("Memuat rekap…");
+claude.use("db").then(function(db){if(!db){info("Penyimpanan online tidak tersedia; data disimpan di perangkat ini.");rekap();return}
+DB=db;var tm=setTimeout(function(){info("Rekap online belum dapat dijangkau.")},10000);
+db.collection("rekap").orderBy("ts").onSnapshot(function(s){clearTimeout(tm);ROSTER=s.docs.map(function(d){var x=norm(d.data()||{});x.id=d.id;return x});info("Rekap tersimpan online dan dapat dilihat guru kapan saja.");rekap()},function(){clearTimeout(tm);info("Rekap online gagal dimuat.")});
+return claude.use("user")}).then(function(u){if(u&&u.canEdit)return u.canEdit()}).then(function(ok){if(ok)$("delb").style.display=""}).catch(function(){})}
+LOCAL=lsGet();
+quiz("qa",QA,"a");quiz("qb",QB,"b");prakDraw();tab(0);rekap();go(0);initStore();
+</script>
+</body>
+</html>
